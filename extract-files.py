@@ -18,7 +18,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/xiaomi/tulip',
+    'device/xiaomi/bouquet',
     'hardware/qcom-caf/common/libqti-perfd-client',
     'hardware/qcom-caf/sdm660',
     'hardware/qcom-caf/wlan',
@@ -185,7 +185,7 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'tulip',
+    'bouquet',
     'xiaomi',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,

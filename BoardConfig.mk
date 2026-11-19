@@ -22,7 +22,7 @@
 # definition file).
 #
 
-DEVICE_PATH := device/xiaomi/tulip
+DEVICE_PATH := device/xiaomi/bouquet
 
 BUILD_BROKEN_DUP_RULES := true
 # Bootloader
@@ -199,4 +199,4 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.qcom
 VENDOR_SECURITY_PATCH := 2018-11-01
 
 # Inherit the proprietary files
-include vendor/xiaomi/tulip/BoardConfigVendor.mk
+include vendor/xiaomi/bouquet/BoardConfigVendor.mk

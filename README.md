@@ -2,14 +2,14 @@ The Xiaomi Redmi Note 6 Pro (codenamed _"tulip"_) is a mid-range smartphone from
 
 ## Source layout
 
-This is the unified device tree for tulip. Place it at `device/xiaomi/tulip`
+This is the unified device tree for tulip. Place it at `device/xiaomi/bouquet`
 in the Android source checkout. The board configuration, hardware modules,
 SELinux policy, overlays, and proprietary file lists are all included here.
 No separate common device tree or common vendor tree is required.
 
 From this directory, run `./extract-files.py /path/to/dump` (or omit the
 source to extract over adb). This generates the single vendor tree at
-`vendor/xiaomi/tulip`. Run `./setup-makefiles.py` to regenerate its build
+`vendor/xiaomi/bouquet`. Run `./setup-makefiles.py` to regenerate its build
 files after editing the proprietary file lists. Both require
 `tools/extract-utils` and `prebuilts/extract-tools` in the Android checkout.
 

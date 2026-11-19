@@ -28,16 +28,16 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += persist.sys.usb.config=adb
 endif
 
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
-# Inherit from tulip device
+# Inherit the unified device configuration
 $(call inherit-product, $(LOCAL_PATH)/device.mk)
 
 PRODUCT_BRAND := Xiaomi
-PRODUCT_DEVICE := tulip
+PRODUCT_DEVICE := bouquet
 PRODUCT_MANUFACTURER := Xiaomi
-PRODUCT_NAME := lineage_tulip
-PRODUCT_MODEL := Redmi Note 6 Pro
+PRODUCT_NAME := lineage_bouquet
+PRODUCT_MODEL := Bouquet
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
-TARGET_VENDOR_PRODUCT_NAME := tulip
+TARGET_VENDOR_PRODUCT_NAME := bouquet
 

@@ -21,7 +21,7 @@
 # definition file).
 #
 
-DEVICE_PATH := device/xiaomi/tulip
+DEVICE_PATH := device/xiaomi/bouquet
 
 # FM
 BOARD_HAVE_QCOM_FM := true
@@ -603,4 +603,4 @@ PRODUCT_PACKAGES += \
     TulipWifiOverlay
 
 # Inherit the proprietary files
-$(call inherit-product, vendor/xiaomi/tulip/tulip-vendor.mk)
+$(call inherit-product, vendor/xiaomi/bouquet/bouquet-vendor.mk)
