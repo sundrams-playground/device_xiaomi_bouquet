@@ -546,7 +546,7 @@ on property:ro.vendor.radio.noril=*
 
 on property:init.svc.vendor.charger=running
     stop vendor.qseecomd
-    stop keymaster-4-0
+    stop keymaster-3-0
 
     setprop vendor.setup.power 1
 

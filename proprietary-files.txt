@@ -243,7 +243,6 @@ vendor/bin/msm_irqbalance|43c4f34f3c98556903f9cef3493c2e52fa3b792c
 
 # Keymaster - from Zebra/helios/helios:14/14-23-05.00-UG-U05-STD-HEL-04/5:user/release-keys
 vendor/bin/hw/android.hardware.keymaster@3.0-service-qti|7ac96fb43095a95cadf80d6df7c39f5f2d092268
-vendor/bin/hw/android.hardware.keymaster@4.0-service-qti|7ccc25d45d1e410235e6874a6697294ef2f35d07
 vendor/lib/hw/android.hardware.keymaster@3.0-impl-qti.so|279f181c6d94529aa2ec6ca3d6d030c371ac6e3b
 vendor/lib/libkeymasterdeviceutils.so|b96bf4438cbb56f00ecb0317cdd91ec9f92f27b5
 vendor/lib/libkeymasterprovision.so|8f0c91753a6cde19674e8b9f77ac41acb6c50558
@@ -1705,8 +1704,8 @@ vendor/lib64/libvendor.goodix.hardware.fingerprint@1.0-service.so
 vendor/lib64/libvendor.goodix.hardware.fingerprint@1.0.so
 vendor/lib64/vendor.qti.hardware.fingerprint@1.0.so
 
-# Keymaster - from Zebra/helios/helios:14/14-23-05.00-UG-U05-STD-HEL-04/5:user/release-keys (pix106 lavender)
-vendor/etc/init/android.hardware.keymaster@4.0-service-qti.rc|694e9c4c62082cfa7aa5ca42a79d335f47506f88
+# Keymaster QTI - tulip stock (the tulip TZ keymaster only works with the 3.0 HAL)
+vendor/etc/init/android.hardware.keymaster@3.0-service-qti.rc|573b7392c8997008204081165cfe81a11080745d
 
 # Keystore
 vendor/lib/hw/keystore.sdm660.so
