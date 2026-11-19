@@ -625,7 +625,7 @@ vendor/lib/libmmcamera_faceproc2.so|97efe48c509b5b482bfc4d7ffc0351c27d1fe663
 vendor/lib/libmmcamera_hdr_gb_lib.so|7c6b4b4d5a5ca41eacd698a8045daf708047fc41
 vendor/lib/libmmcamera_hvx_add_constant.so|b1ac370b3875054381abf79934a4475a37baa655
 vendor/lib/libmmcamera_hvx_grid_sum.so|d4a4e355ace886261ff7a6b71be8b753502efdfd
-vendor/lib/libmmcamera_imglib.so|aab0d768a657967977cb6cf0e45f5d6ecb38cc35|c2d523b9cea0439f3b2aaf8d25a445f5577c51b4
+vendor/lib/libmmcamera_imglib.so|aab0d768a657967977cb6cf0e45f5d6ecb38cc35|0ef3c93d1ff913f3fa08b5416588078655f09023
 vendor/lib/libmmcamera_imglib_faceproc_adspstub.so|2284fb7d88f89183c13352520a247e78126b68ce
 vendor/lib/libmmcamera_interface.so|dfcc5fa1fd071af5345d7bc3af89b89bfa0e3956
 vendor/lib/libmmcamera_isp_abf48.so|ebd0cab969bb1e05871f47e7a7964e7ac2fc7eb8
@@ -1183,7 +1183,6 @@ vendor/framework/com.fingerprints.extension.jar
 vendor/lib/vendor.qti.hardware.fingerprint@1.0.so
 vendor/lib64/hw/fingerprint.fpc.default.so
 vendor/lib64/hw/fingerprint.goodix.default.so;FIX_SONAME
-vendor/lib64/com.fingerprints.extension@1.0.so
 vendor/lib64/libgf_ca.so
 vendor/lib64/libgf_hal.so
 vendor/lib64/libvendor.goodix.hardware.fingerprint@1.0-service.so

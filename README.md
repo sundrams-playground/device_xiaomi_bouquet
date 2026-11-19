@@ -10,12 +10,8 @@ No separate common device tree or common vendor tree is required.
 From this directory, run `./extract-files.py /path/to/dump` (or omit the
 source to extract over adb). This generates the single vendor tree at
 `vendor/xiaomi/tulip`. Run `./setup-makefiles.py` to regenerate its build
-files after editing the proprietary file lists. The `.sh` entry points forward
-to these Python scripts. They require the Python version of `tools/extract-utils`
-and `prebuilts/extract-tools` in the Android checkout.
-
-See [extraction and ELF fixups](docs/extraction.md) for patch provenance,
-camera validation, and the graphics downgrade revert.
+files after editing the proprietary file lists. Both require
+`tools/extract-utils` and `prebuilts/extract-tools` in the Android checkout.
 
 The kernel at `kernel/xiaomi/sdm660` and the platform dependencies referenced
 by the build files are still required.

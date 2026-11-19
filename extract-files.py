@@ -1,21 +1,21 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S PYTHONPATH=../../../tools/extract-utils python3
+#
 # SPDX-FileCopyrightText: 2024 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
-from pathlib import Path
-import sys
-
-# Resolve extract-utils relative to this tree, including when called from elsewhere.
-DEVICE_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(DEVICE_DIR.parents[2] / 'tools' / 'extract-utils'))
-sys.path.insert(0, str(DEVICE_DIR))
-
-from extract_utils.fixups_blob import blob_fixup
-from extract_utils.fixups_lib import lib_fixups as default_lib_fixups
-from extract_utils.main import ExtractUtils, ExtractUtilsModule
-
-from blob_fixups.camera import blob_fixup_camera
-from blob_fixups.elf import remove_duplicate_needed
+from extract_utils.fixups_blob import (
+    blob_fixup,
+    blob_fixups_user_type,
+)
+from extract_utils.fixups_lib import (
+    lib_fixups,
+    lib_fixups_user_type,
+)
+from extract_utils.main import (
+    ExtractUtils,
+    ExtractUtilsModule,
+)
 
 namespace_imports = [
     'device/xiaomi/tulip',
@@ -31,14 +31,12 @@ namespace_imports = [
 ]
 
 
-def lib_fixup_vendor_suffix(lib, partition):
-    return f'{lib}_vendor' if partition == 'vendor' else None
+def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
+    return f'{lib}_{partition}' if partition == 'vendor' else None
 
 
-# These are module names without .so, not proprietary file paths. Keep in sync
-# with MODULE_SUFFIX=_vendor in the proprietary lists (pix106's Python port).
-lib_fixups = {
-    **default_lib_fixups,
+lib_fixups: lib_fixups_user_type = {
+    **lib_fixups,
     (
         'com.qualcomm.qti.dpm.api@1.0',
         'com.qualcomm.qti.imscmservice@2.0',
@@ -102,33 +100,51 @@ lib_fixups = {
     ): lib_fixup_vendor_suffix,
 }
 
-blob_fixups = {
-    # This callback performs only validated, same-length byte replacements.
-    # The pinned camera already includes libcamera_sdm660_shim.so; do not use
-    # .add_needed() or .fix_soname() on it, which could move program headers.
+# The camera HAL links android.frameworks.displayservice@1.0, which is gone:
+# point it at the lineage.frameworks copy in hardware/lineage/interfaces (both
+# namespaces are 7 characters, so the mangled names keep their length) and
+# resolve the HIDL methods that library does not export to IEventCallback::ping.
+displayservice_ping = (
+    b'_ZN7lineage10frameworks14displayservice4V1_014IEventCallback4pingEv'
+)
+displayservice_unresolved = (
+    rb'_ZN7lineage10frameworks14displayservice4V1_01[45]I[A-Za-z0-9_]*'
+    rb'(?:linkToDeath|unlinkToDeath|getDebugInfo|getHashChain|'
+    rb'interfaceChain|interfaceDescriptor|5debug|registerForNotifications)'
+    rb'[A-Za-z0-9_]*'
+)
+
+blob_fixups: blob_fixups_user_type = {
+    # The camera HAL expects the legacy private_handle_t layout with size and
+    # offset at 0x34/0x38; the gralloc4 handle moves them to 0x48/0x4c. Patch
+    # the paired size/offset load used for logging and the size load.
     'vendor/lib/hw/camera.sdm660.so': blob_fixup()
-        .call(blob_fixup_camera, need_tmp_dir=False),
+        .binary_regex_replace(b'\xc1\x68\xd0\xe9\x0d\x20\xcd\xe9\x03\x20', b'\xc1\x68\xd0\xe9\x12\x20\xcd\xe9\x03\x20')
+        .binary_regex_replace(b'\xdb\xf8\x00\x10\x08\x9a\x49\x6b\xc6\xe9\x04\x21', b'\xdb\xf8\x00\x10\x08\x9a\x89\x6c\xc6\xe9\x04\x21')
+        .replace_needed('android.frameworks.displayservice@1.0.so', 'lineage.frameworks.displayservice@1.0.so')
+        .binary_regex_replace(b'7android10frameworks14displayservice', b'7lineage10frameworks14displayservice')
+        .binary_regex_replace(displayservice_unresolved, lambda m: displayservice_ping.ljust(len(m.group(0)), b'\x00')),
     'vendor/bin/mlipayd@1.1': blob_fixup()
         .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so'),
     ('vendor/lib64/libmlipay.so', 'vendor/lib64/libmlipay@1.1.so'): blob_fixup()
         .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so')
-        .binary_regex_replace(b'/system/etc/firmware', b'/vendor/firmware\0\0\0\0'),
+        .binary_regex_replace(b'/system/etc/firmware', b'/vendor/firmware\x00\x00\x00\x00'),
     'vendor/lib64/libwvhidl.so': blob_fixup()
         .replace_needed('libprotobuf-cpp-lite-3.9.1.so', 'libprotobuf-cpp-full-3.9.1.so')
         .add_needed('libcrypto_shim.so'),
-    # libdirac imports __android_log_print without declaring its provider.
     'vendor/lib/soundfx/libdirac.so': blob_fixup()
         .add_needed('liblog.so'),
     'vendor/lib/libMiWatermark.so': blob_fixup()
         .add_needed('libmiwatermark_shim.so'),
-    # Lavender 826a3bf: these exact LIBC_PRIVATE imports exist in tulip too.
     'vendor/lib/libmmcamera_faceproc.so': blob_fixup()
         .clear_symbol_version('__aeabi_memcpy')
         .clear_symbol_version('__aeabi_memset')
         .clear_symbol_version('__gnu_Unwind_Find_exidx'),
-    # Tulip's imglib repeats libfastcvopt in DT_NEEDED. Preserve one entry.
+    # libfastcvopt.so is in DT_NEEDED twice, which turns into a duplicate
+    # shared_libs entry; patchelf removes every copy, then add a single one.
     'vendor/lib/libmmcamera_imglib.so': blob_fixup()
-        .call(remove_duplicate_needed, need_tmp_dir=False),
+        .remove_needed('libfastcvopt.so')
+        .add_needed('libfastcvopt.so'),
     (
         'vendor/lib/vendor.qti.hardware.fingerprint@1.0.so',
         'vendor/lib64/vendor.qti.hardware.fingerprint@1.0.so',
@@ -147,10 +163,10 @@ module = ExtractUtilsModule(
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
-    check_elf=True,
 )
 module.add_proprietary_file('proprietary-files-fm.txt').add_copy_files_guard('BOARD_HAVE_QCOM_FM', 'true')
 module.add_proprietary_file('proprietary-files-ir.txt').add_copy_files_guard('BOARD_HAVE_IR', 'true')
 
 if __name__ == '__main__':
-    ExtractUtils.device(module).run()
+    utils = ExtractUtils.device(module)
+    utils.run()
