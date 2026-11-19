@@ -1,5 +1,10 @@
-# FM - from S62Pro
-system/lib64/fm_helium.so:system_ext/lib64/fm_helium.so|b2440e4feaae8a7f5e2269525520f9774b6962fc
-system/lib64/libfm-hci.so:system_ext/lib64/libfm-hci.so|758c6e7cfafc964b5cd9d71806ec5455e0d78716
-product/lib64/vendor.qti.hardware.fm@1.0.so:system_ext/lib64/vendor.qti.hardware.fm@1.0.so|5eaf6d5d67361ff6236c1ec4f5225c6185a904a6
-vendor/lib64/hw/vendor.qti.hardware.fm@1.0-impl.so|05931b5d088bd7000b0b002ee650b0953e272cd7
+# FM - from Zebra/helios/helios:14/14-23-05.00-UG-U05-STD-HEL-04/5:user/release-keys
+system_ext/lib/fm_helium.so|9dcc6c00773cd148f8503f2e742076b3a430b616
+system_ext/lib64/fm_helium.so|d64573b7a5b567bd9ee605d67b40357d55daf747
+system_ext/lib/libfm-hci.so|1eaa67710031929f9c451d08aa728aab1fa0ea47
+system_ext/lib64/libfm-hci.so|13752c0da7302c0cc4ae4a3006a991f47e3bc509
+system_ext/lib/vendor.qti.hardware.fm@1.0.so|05b2b5207d7ab6406785af3ea9e38d7a946f8144
+system_ext/lib64/vendor.qti.hardware.fm@1.0.so|45cbf1cf97dbd50d5535e9f0318927e661692fdd
+vendor/lib/vendor.qti.hardware.fm@1.0.so;MODULE_SUFFIX=_vendor|f47f4cc205ac303e745c0acb6c6a1b1cd467e99d
+vendor/lib64/hw/vendor.qti.hardware.fm@1.0-impl.so;MODULE_SUFFIX=_vendor|d4025a178a559d3a72f29d57d2404561cdccf48a
+vendor/lib64/vendor.qti.hardware.fm@1.0.so;MODULE_SUFFIX=_vendor|12c1ca37da7c6628f7b09cb3865818f72b8fef68
