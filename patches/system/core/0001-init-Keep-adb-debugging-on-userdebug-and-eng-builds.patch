@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: xyz-sundram <sundaramxd@outlook.com>
+Date: Thu, 19 Nov 2026 17:03:03 +0000
+Subject: [PATCH] init: Keep adb debugging on userdebug and eng builds
+
+SetSafetyNetProps() forces ro.debuggable=0 and ro.adb.secure=1 on every
+non-eng build, and the build props are already generated as a user
+build. On userdebug this leaves adb unauthorized, adb root unavailable
+and adb dropped from persist.sys.usb.config, so a device that does not
+finish booting cannot be debugged.
+
+Restore ro.debuggable=1 and ro.adb.secure=0 on debuggable builds
+(ALLOW_LOCAL_PROP_OVERRIDE), before update_sys_usb_config() runs.
+---
+ init/property_service.cpp | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/init/property_service.cpp b/init/property_service.cpp
+index 6e9d26a..8b09d7d 100644
+--- a/init/property_service.cpp
++++ b/init/property_service.cpp
+@@ -1255,6 +1255,27 @@ static void SetSafetyNetProps() {
+                        << "' to '" << value << "': err=" << res << " (" << error << ")";
+         }
+     }
++
++    // userdebug and eng builds are meant to be debugged. The spoof above (and
++    // the user-type build props) disable adb root, turn on adb authentication
++    // and drop adb from the USB config, so restore the debug values there.
++    if (ALLOW_LOCAL_PROP_OVERRIDE) {
++        const std::pair<const char*, const char*> debug_props[] = {
++            {"ro.debuggable", "1"},
++            {"ro.adb.secure", "0"},
++        };
++
++        for (const auto& [name, value] : debug_props) {
++            res = PropertySetNoSocket(name, value, &error);
++            if (res == PROP_SUCCESS) {
++                LOG(INFO) << "Property '" << name << "' kept at '" << value
++                          << "' for a debuggable build";
++            } else {
++                LOG(ERROR) << "Failed to set property '" << name
++                           << "' to '" << value << "': err=" << res << " (" << error << ")";
++            }
++        }
++    }
+ }
+ 
+ void LoadVbMetaOverrides() {

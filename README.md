@@ -43,6 +43,19 @@ To add a device: add it to `devices/variants.inc`, create `devices/<device>/`
 (`device.mk`, `init.<device>.rc`), make the kernel build and detect it and
 list its blobs.
 
+## Source patches
+
+`patches/<project path>/` holds fixes for platform projects that this tree
+needs. Apply them after every `repo sync`, before building:
+
+```bash
+git -C system/core am $PWD/device/xiaomi/bouquet/patches/system/core/*.patch
+```
+
+- `system/core`: Project Infinity X spoofs user-build props in init, which
+  leaves adb unauthorized and adb root unavailable on userdebug builds. The
+  patch keeps `ro.debuggable=1` and `ro.adb.secure=0` on userdebug and eng.
+
 ## Device specifications
 
 | Device                  | Xiaomi Redmi Note 6 Pro                                     |
