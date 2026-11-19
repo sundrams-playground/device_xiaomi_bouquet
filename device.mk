@@ -604,3 +604,7 @@ PRODUCT_PACKAGES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/bouquet/bouquet-vendor.mk)
+
+# Device-specific services and configuration, selected at runtime.
+include $(DEVICE_PATH)/devices/variants.mk
+$(foreach board,$(bouquet_devices),$(call inherit-product,$(DEVICE_PATH)/devices/$(board)/device.mk))

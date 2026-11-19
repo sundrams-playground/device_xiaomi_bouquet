@@ -9,6 +9,8 @@
     package="com.android.systemui.tulip">
 
     <overlay
+        android:requiredSystemPropertyName="ro.boot.bouquet_device"
+        android:requiredSystemPropertyValue="tulip"
         android:isStatic="true"
         android:priority="750"
         android:targetPackage="com.android.systemui" />

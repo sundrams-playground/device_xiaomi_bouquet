@@ -1684,7 +1684,6 @@ vendor/lib64/vendor.qti.hardware.fingerprint@1.0.so
 vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
 vendor/bin/hw/android.hardware.keymaster@3.0-service-qti
 vendor/bin/qseecomd|97eeb3f297d16e0364e73f8e78ccb7a07e70f093
-vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
 vendor/lib/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 vendor/lib/hw/android.hardware.keymaster@3.0-impl-qti.so
 vendor/lib/libQSEEComAPI.so|14d85d1661f11fed27a99f618370de21abfbf1b9
@@ -1706,7 +1705,6 @@ vendor/lib64/librpmb.so|eac8411b60e4842b0fee4c9145dd9cdc3e24a67e
 vendor/lib64/libssd.so|774488b88c37053067b3cad551ac95360c03edd3
 
 # Keymaster QTI - tulip stock (the tulip TZ keymaster only works with the 3.0 HAL)
-vendor/etc/init/android.hardware.keymaster@3.0-service-qti.rc|573b7392c8997008204081165cfe81a11080745d
 
 # Keystore
 vendor/lib/hw/keystore.sdm660.so

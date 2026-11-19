@@ -171,7 +171,8 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := tulip,twolip
+include $(DEVICE_PATH)/devices/variants.mk
+TARGET_OTA_ASSERT_DEVICE := $(subst $(space),$(comma),$(strip $(bouquet_devices) $(bouquet_aliases) bouquet))
 
 # Boot animation
 TARGET_SCREEN_HEIGHT := 2160

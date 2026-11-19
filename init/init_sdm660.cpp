@@ -30,6 +30,7 @@
 
 #include <cstdlib>
 #include <fstream>
+#include <string>
 #include <string.h>
 #include <sys/sysinfo.h>
 #include <unistd.h>
@@ -38,6 +39,8 @@
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
 
+#include "../devices/variants.h"
+#include <android-base/logging.h>
 #include "vendor_init.h"
 #include "property_service.h"
 
@@ -56,11 +59,12 @@ char const *lmk_psi_partial_stall_ms;
 
 void check_device()
 {
-    struct sysinfo sys;
+    struct sysinfo sys = {};
 
     sysinfo(&sys);
+    const auto bytes = static_cast<unsigned long long>(sys.totalram) * sys.mem_unit;
 
-    if (sys.totalram > 5072ull * 1024 * 1024) {
+    if (bytes > 5072ull * 1024 * 1024) {
         // 6GB: from - phone-xhdpi-6144-dalvik-heap.mk
         heapstartsize = "16m";
         heapgrowthlimit = "256m";
@@ -73,7 +77,7 @@ void check_device()
         lmk_thrashing_limit_decay = "10";
         lmk_swap_free_low_percentage = "10";
         lmk_psi_partial_stall_ms = "70";
-    } else if (sys.totalram > 3072ull * 1024 * 1024) {
+    } else if (bytes > 3072ull * 1024 * 1024) {
         // 4GB: from - phone-xxhdpi-4096-dalvik-heap.mk
         heapstartsize = "8m";
         heapgrowthlimit = "256m";
@@ -112,8 +116,38 @@ void property_override(char const prop[], char const value[], bool add = true)
     }
 }
 
+namespace {
+
+void set_device_identity() {
+    const auto hardware = android::base::GetProperty("ro.boot.hwdevice", "");
+    const auto product = android::base::GetProperty("ro.product.device", "");
+    const auto* identity = bouquet::identify(hardware, product);
+    property_override("ro.boot.bouquet_device", identity ? identity->name : "unknown");
+    if (!identity) {
+        LOG(ERROR) << "Unsupported Bouquet identity: hwdevice=" << hardware
+                   << " product=" << product;
+        return;
+    }
+
+    constexpr const char* partitions[] = {
+        "", "odm.", "product.", "system.", "system_ext.", "vendor.",
+    };
+    for (const auto* partition : partitions) {
+        const auto product = std::string("ro.product.") + partition;
+        property_override((product + "device").c_str(), identity->name);
+        property_override((product + "model").c_str(), identity->model);
+        property_override((product + "name").c_str(), identity->name);
+        const auto fingerprint = std::string("ro.") + partition + "build.fingerprint";
+        property_override(fingerprint.c_str(), identity->fingerprint);
+    }
+    property_override("ro.bootimage.build.fingerprint", identity->fingerprint);
+}
+
+}  // namespace
+
 void vendor_load_properties()
 {
+    set_device_identity();
     check_device();
 
     property_override("dalvik.vm.heapstartsize", heapstartsize);

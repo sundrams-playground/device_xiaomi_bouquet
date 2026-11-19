@@ -20,6 +20,8 @@
     android:versionName="1.0">
     <application android:hasCode="false" />
     <overlay
+        android:requiredSystemPropertyName="ro.boot.bouquet_device"
+        android:requiredSystemPropertyValue="tulip"
       android:targetPackage="com.android.wifi.resources"
       android:targetName="WifiCustomization"
       android:isStatic="true"
