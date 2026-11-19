@@ -48,6 +48,12 @@ char const *heapminfree;
 char const *heapmaxfree;
 char const *heaptargetutilization;
 
+// lmkd (PSI mode) tuning
+char const *lmk_thrashing_limit;
+char const *lmk_thrashing_limit_decay;
+char const *lmk_swap_free_low_percentage;
+char const *lmk_psi_partial_stall_ms;
+
 void check_device()
 {
     struct sysinfo sys;
@@ -55,29 +61,43 @@ void check_device()
     sysinfo(&sys);
 
     if (sys.totalram > 5072ull * 1024 * 1024) {
-        // from - phone-xhdpi-6144-dalvik-heap.mk
+        // 6GB: from - phone-xhdpi-6144-dalvik-heap.mk
         heapstartsize = "16m";
         heapgrowthlimit = "256m";
         heapsize = "512m";
         heaptargetutilization = "0.5";
         heapminfree = "8m";
         heapmaxfree = "32m";
+        // Plenty of RAM: keep more cached apps (lmkd defaults)
+        lmk_thrashing_limit = "100";
+        lmk_thrashing_limit_decay = "10";
+        lmk_swap_free_low_percentage = "10";
+        lmk_psi_partial_stall_ms = "70";
     } else if (sys.totalram > 3072ull * 1024 * 1024) {
-        // from - phone-xxhdpi-4096-dalvik-heap.mk
+        // 4GB: from - phone-xxhdpi-4096-dalvik-heap.mk
         heapstartsize = "8m";
         heapgrowthlimit = "256m";
         heapsize = "512m";
         heaptargetutilization = "0.6";
         heapminfree = "8m";
         heapmaxfree = "16m";
+        lmk_thrashing_limit = "75";
+        lmk_thrashing_limit_decay = "20";
+        lmk_swap_free_low_percentage = "10";
+        lmk_psi_partial_stall_ms = "90";
     } else {
-        // from - phone-xhdpi-2048-dalvik-heap.mk
+        // 3GB: from - phone-xhdpi-2048-dalvik-heap.mk
         heapstartsize = "8m";
         heapgrowthlimit = "192m";
         heapsize = "512m";
         heaptargetutilization = "0.75";
         heapminfree = "512k";
         heapmaxfree = "8m";
+        // Kill thrashing background apps earlier to keep the foreground smooth
+        lmk_thrashing_limit = "50";
+        lmk_thrashing_limit_decay = "30";
+        lmk_swap_free_low_percentage = "15";
+        lmk_psi_partial_stall_ms = "120";
     }
 }
 
@@ -102,4 +122,9 @@ void vendor_load_properties()
     property_override("dalvik.vm.heaptargetutilization", heaptargetutilization);
     property_override("dalvik.vm.heapminfree", heapminfree);
     property_override("dalvik.vm.heapmaxfree", heapmaxfree);
+
+    property_override("ro.lmk.thrashing_limit", lmk_thrashing_limit);
+    property_override("ro.lmk.thrashing_limit_decay", lmk_thrashing_limit_decay);
+    property_override("ro.lmk.swap_free_low_percentage", lmk_swap_free_low_percentage);
+    property_override("ro.lmk.psi_partial_stall_ms", lmk_psi_partial_stall_ms);
 }

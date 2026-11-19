@@ -98,6 +98,24 @@
       "ResetOnInit": true
     },
     {
+      "Name": "SchedBoost",
+      "Path": "/proc/sys/kernel/sched_boost",
+      "Values": [
+        "1",
+        "0"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "BigCoreCtlMinCpus",
+      "Path": "/sys/devices/system/cpu/cpu4/core_ctl/min_cpus",
+      "Values": [
+        "4",
+        "2"
+      ],
+      "ResetOnInit": true
+    },
+    {
       "Name": "CPUBWHystTriggerCount",
       "Path": "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/bw_hwmon/hyst_trigger_count",
       "Values": [
@@ -206,6 +224,12 @@
       "Value": "370000000"
     },
     {
+      "PowerHint": "INTERACTION",
+      "Node": "BigCoreCtlMinCpus",
+      "Duration": 1000,
+      "Value": "4"
+    },
+    {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMaxFreq",
       "Duration": 3000,
@@ -258,6 +282,18 @@
       "Node": "CPUBWMinFreq",
       "Duration": 3000,
       "Value": "6881"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "SchedBoost",
+      "Duration": 3000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "BigCoreCtlMinCpus",
+      "Duration": 3000,
+      "Value": "4"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
