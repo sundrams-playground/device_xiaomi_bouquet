@@ -19,7 +19,13 @@ $(INSTALLED_SUPERIMAGE_DUMMY_TARGET): $(PRODUCT_OUT)/super_empty.img $(LPFLASH)
 .PHONY: super_dummyimage
 super_dummyimage: $(INSTALLED_SUPERIMAGE_DUMMY_TARGET)
 
-INSTALLED_RADIOIMAGE_TARGET += $(INSTALLED_SUPERIMAGE_DUMMY_TARGET)
+bouquet_super_flash_script := $(PRODUCT_OUT)/flash_super_dummy.sh
+$(bouquet_super_flash_script): $(LOCAL_PATH)/partitions/flash_super_dummy.sh
+	$(hide) mkdir -p $(dir $@)
+	$(hide) cp $< $@
+
+$(call declare-1p-target,$(bouquet_super_flash_script))
+INSTALLED_RADIOIMAGE_TARGET += $(INSTALLED_SUPERIMAGE_DUMMY_TARGET) $(bouquet_super_flash_script)
 
 include $(CLEAR_VARS)
 

@@ -1,20 +1,15 @@
 #!/system/bin/sh
-#
 # Copyright (C) 2021 The PixelExperience Project
-#
 # SPDX-License-Identifier: Apache-2.0
-#
 
-SUPER="/dev/block/by-name/system"
+set -eu
+super=/dev/block/by-name/system
+mount_point=/tmp/bouquet-super
 
-mkdir /tmp/super-mnt
-
-mount $SUPER /tmp/super-mnt 2>/dev/null
-
-if [ "$?" = "0" ]; then
-    echo "Detected stock /system in super partition, flashing super_dummy.img!"
-    umount /tmp/super-mnt
-    dd if=/tmp/super_dummy.img of=$SUPER
+mkdir -p "$mount_point"
+if mount -o ro "$super" "$mount_point" 2>/dev/null; then
+    echo "Detected stock /system, initializing the retrofit super partition"
+    umount "$mount_point"
+    dd if=/tmp/super_dummy.img of="$super"
 fi
-
-rmdir /tmp/super-mnt
+rmdir "$mount_point"

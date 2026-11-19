@@ -182,9 +182,10 @@ TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_DENSITY := 440
 
 # Kernel
-TARGET_KERNEL_CONFIG := \
-    vendor/xiaomi/sdm660_defconfig \
-    vendor/xiaomi/tulip.config
+# One kernel for every device: the board code is selected at runtime and
+# each device's DTB is appended, the bootloader picks it by board-id.
+TARGET_KERNEL_CONFIG := $(addprefix vendor/xiaomi/,sdm660_defconfig $(addsuffix .config,$(bouquet_devices)))
+TARGET_DTB_LIST_WILDCARD := $(foreach device,$(bouquet_devices),vendor/qcom/*-$(device))
 
 # Creates metadata partition mount point under root for
 # the devices with metadata parition
