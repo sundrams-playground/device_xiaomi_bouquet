@@ -116,6 +116,16 @@
       "ResetOnInit": true
     },
     {
+      "Name": "CPUBWMinFreq",
+      "Path": "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/min_freq",
+      "Values": [
+        "6881",
+        "3879",
+        "762"
+      ],
+      "ResetOnInit": true
+    },
+    {
       "Name": "PowerHALMainState",
       "Path": "vendor.powerhal.state",
       "Values": [
@@ -184,6 +194,18 @@
       "Value": "65"
     },
     {
+      "PowerHint": "INTERACTION",
+      "Node": "CPUBWMinFreq",
+      "Duration": 800,
+      "Value": "3879"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GPUMinFreq",
+      "Duration": 800,
+      "Value": "370000000"
+    },
+    {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMaxFreq",
       "Duration": 3000,
@@ -230,6 +252,12 @@
       "Node": "GPUIdleTimer",
       "Duration": 3000,
       "Value": "10000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CPUBWMinFreq",
+      "Duration": 3000,
+      "Value": "6881"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
