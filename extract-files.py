@@ -124,6 +124,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.frameworks.displayservice@1.0.so', 'lineage.frameworks.displayservice@1.0.so')
         .binary_regex_replace(b'7android10frameworks14displayservice', b'7lineage10frameworks14displayservice')
         .binary_regex_replace(displayservice_unresolved, lambda m: displayservice_ping.ljust(len(m.group(0)), b'\x00')),
+    'vendor/bin/mm-pp-dpps': blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'vendor/bin/mlipayd@1.1': blob_fixup()
         .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so'),
     ('vendor/lib64/libmlipay.so', 'vendor/lib64/libmlipay@1.1.so'): blob_fixup()
