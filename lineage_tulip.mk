@@ -20,14 +20,21 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_o_mr1.mk)
 
 # Inherit some common Lineage stuff
-$(call inherit-product, vendor/halcyon/config/common.mk)
+# Debug builds: adb without authorization and enabled from first boot,
+# so logs can be pulled from a device that does not finish booting.
+ifneq ($(TARGET_BUILD_VARIANT),user)
+WITH_ADB_INSECURE := true
+PRODUCT_SYSTEM_EXT_PROPERTIES += persist.sys.usb.config=adb
+endif
+
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 # Inherit from tulip device
 $(call inherit-product, $(LOCAL_PATH)/device.mk)
 
 PRODUCT_BRAND := Xiaomi
 PRODUCT_DEVICE := tulip
 PRODUCT_MANUFACTURER := Xiaomi
-PRODUCT_NAME := halcyon_tulip
+PRODUCT_NAME := lineage_tulip
 PRODUCT_MODEL := Redmi Note 6 Pro
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
