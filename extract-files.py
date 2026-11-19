@@ -155,6 +155,12 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('liblog.so'),
     'vendor/lib/libMiWatermark.so': blob_fixup()
         .add_needed('libmiwatermark_shim.so'),
+    # The camera blob imports versioned remote_handle_* symbols, the newer
+    # libsdsprpc exports them unversioned.
+    'vendor/lib/libVDSuperPhotoAPI.so': blob_fixup()
+        .clear_symbol_version('remote_handle_close')
+        .clear_symbol_version('remote_handle_invoke')
+        .clear_symbol_version('remote_handle_open'),
     'vendor/lib/libmmcamera_faceproc.so': blob_fixup()
         .clear_symbol_version('__aeabi_memcpy')
         .clear_symbol_version('__aeabi_memset')
