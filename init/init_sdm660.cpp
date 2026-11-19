@@ -136,6 +136,7 @@ void set_device_identity() {
         const auto product = std::string("ro.product.") + partition;
         property_override((product + "device").c_str(), identity->name);
         property_override((product + "model").c_str(), identity->model);
+        property_override((product + "marketname").c_str(), identity->model);
         property_override((product + "name").c_str(), identity->name);
         const auto fingerprint = std::string("ro.") + partition + "build.fingerprint";
         property_override(fingerprint.c_str(), identity->fingerprint);

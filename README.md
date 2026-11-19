@@ -1,11 +1,11 @@
-Bouquet is one LineageOS build for several Xiaomi SDM636 phones:
+Bouquet is one Project Infinity X build for several Xiaomi SDM636 phones:
 
 | Codename | Device                  |
 | -------- | ----------------------- |
 | tulip    | Xiaomi Redmi Note 6 Pro |
 | whyred   | Xiaomi Redmi Note 5 Pro |
 
-`lunch lineage_bouquet-<release>-userdebug` produces a single zip that installs
+`lunch infinity_bouquet-userdebug` produces a single zip that installs
 on every listed device.
 
 ## Source layout

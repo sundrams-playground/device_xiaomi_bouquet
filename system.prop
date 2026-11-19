@@ -22,3 +22,8 @@ iorapd.perfetto.enable=false
 iorapd.readahead.enable=false
 persist.device_config.runtime_native_boot.iorap_readahead_enable=false
 dalvik.vm.dex2oat64.enabled=true
+
+# Project Infinity X device info (identical on every Bouquet device;
+# ro.product.marketname is set per device by libinit)
+ro.infinity.soc=Snapdragon 636
+ro.infinity.camera=12MP + 5MP

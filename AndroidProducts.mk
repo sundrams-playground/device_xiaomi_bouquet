@@ -14,4 +14,4 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_bouquet.mk
+    $(LOCAL_DIR)/infinity_bouquet.mk
