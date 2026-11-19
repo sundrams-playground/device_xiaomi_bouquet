@@ -61,6 +61,16 @@
       "ResetOnInit": true
     },
     {
+      "Name": "GPUMinClockMhz",
+      "Path": "/sys/class/kgsl/kgsl-3d0/min_clock_mhz",
+      "Values": [
+        "430",
+        "370",
+        "160"
+      ],
+      "ResetOnInit": true
+    },
+    {
       "Name": "GPUForceRailOn",
       "Path": "/sys/class/kgsl/kgsl-3d0/force_rail_on",
       "Values": [
@@ -219,15 +229,15 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "GPUMinFreq",
-      "Duration": 800,
-      "Value": "370000000"
-    },
-    {
-      "PowerHint": "INTERACTION",
       "Node": "BigCoreCtlMinCpus",
       "Duration": 1000,
       "Value": "4"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GPUMinClockMhz",
+      "Duration": 1500,
+      "Value": "370"
     },
     {
       "PowerHint": "LAUNCH",
@@ -294,6 +304,12 @@
       "Node": "BigCoreCtlMinCpus",
       "Duration": 3000,
       "Value": "4"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GPUMinClockMhz",
+      "Duration": 3000,
+      "Value": "430"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
