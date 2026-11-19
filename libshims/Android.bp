@@ -20,3 +20,19 @@ cc_library_shared {
 
     vendor: true,
 }
+
+// lineage compat libwfdservice_shim, linked against libaudiobase where
+// AudioSystem lives now.
+cc_library_shared {
+    name: "libwfdservice_shim_tulip",
+    srcs: ["wfdservice/libwfdservice_shim.cpp"],
+    shared_libs: [
+        "android.media.audio.common.types-V5-cpp",
+        "audioclient-types-aidl-cpp",
+        "libaudiobase",
+        "libaudioclient",
+        "libaudiofoundation",
+        "libutils",
+    ],
+    system_ext_specific: true,
+}

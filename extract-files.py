@@ -137,8 +137,10 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.frameworks.displayservice@1.0.so', 'lineage.frameworks.displayservice@1.0.so')
         .binary_regex_replace(b'7android10frameworks14displayservice', b'7lineage10frameworks14displayservice')
         .binary_regex_replace(displayservice_unresolved, lambda m: displayservice_ping.ljust(len(m.group(0)), b'\x00')),
+    # Pinned to the pix106 copy, which already links lineage compat's
+    # libwfdservice_shim; use the tulip build of it (links libaudiobase).
     'system_ext/lib64/libqxrsplitauxservice.qti.so': blob_fixup()
-        .add_needed('libwfdservice_shim.so'),
+        .replace_needed('libwfdservice_shim.so', 'libwfdservice_shim_tulip.so'),
     ('system_ext/lib64/lib-imscamera.so', 'system_ext/lib64/lib-imsvideocodec.so'): blob_fixup()
         .add_needed('libgui_shim.so'),
     'vendor/bin/mm-pp-dpps': blob_fixup()
