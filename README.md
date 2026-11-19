@@ -1,9 +1,16 @@
-The Xiaomi Redmi Note 6 Pro (codenamed _"tulip"_) is a mid-range smartphone from Xiaomi announced in September 2018.
+Bouquet is one LineageOS build for several Xiaomi SDM636 phones:
+
+| Codename | Device                  |
+| -------- | ----------------------- |
+| tulip    | Xiaomi Redmi Note 6 Pro |
+| whyred   | Xiaomi Redmi Note 5 Pro |
+
+`lunch lineage_bouquet-<release>-userdebug` produces a single zip that installs
+on every listed device.
 
 ## Source layout
 
-This is the unified device tree for tulip. Place it at `device/xiaomi/bouquet`
-in the Android source checkout. The board configuration, hardware modules,
+Place this tree at `device/xiaomi/bouquet` in the Android source checkout. The board configuration, hardware modules,
 SELinux policy, overlays, and proprietary file lists are all included here.
 No separate common device tree or common vendor tree is required.
 
@@ -15,6 +22,26 @@ files after editing the proprietary file lists. Both require
 
 The kernel at `kernel/xiaomi/sdm660` and the platform dependencies referenced
 by the build files are still required.
+
+## How one build covers several devices
+
+- `devices/variants.inc` lists the devices. The first entry is the default
+  when the device cannot be identified.
+- One kernel serves every device. It is built from `sdm660_defconfig` and each
+  device's `<device>.config`, appends every device's DTB (the bootloader picks
+  the right one by board-id) and selects board code from `androidboot.hwdevice`.
+- At boot, libinit identifies the device from `ro.boot.hwdevice`, sets the
+  device, model and fingerprint props, and publishes `ro.boot.bouquet_device`.
+  init then imports `/vendor/etc/init/bouquet/<device>.rc` from `devices/<device>`.
+- Device-only blobs are listed in `proprietary-files-<device>.txt` and installed
+  under `vendor/.../bouquet/<device>/`. Non-executable ones are bind-mounted over
+  the shared path at early-init (`devices/blob-mounts.awk`); executables are
+  started from their own path by overriding the service in the device rc.
+- Device-only overlays use `requiredSystemPropertyName="ro.boot.bouquet_device"`.
+
+To add a device: add it to `devices/variants.inc`, create `devices/<device>/`
+(`device.mk`, `init.<device>.rc`), make the kernel build and detect it and
+list its blobs.
 
 ## Device specifications
 

@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: Apache-2.0
+
+import /vendor/etc/init/bouquet/whyred-blobs.rc
+
+# Whyred builds of these daemons live under /vendor/bin/bouquet/whyred.
+# Executables cannot be bind-mounted (sepolicy neverallow), so override the
+# common definitions from init.qcom.rc and init.target.rc instead.
+service vendor.sensors.qti /vendor/bin/bouquet/whyred/sensors.qti
+    override
+    class core
+    user system
+    group system
+
+service cnss-daemon /vendor/bin/bouquet/whyred/cnss-daemon -n -l
+    override
+    class late_start
+    user system
+    group system inet net_admin wifi
+    capabilities NET_ADMIN
+
+service thermal-engine /vendor/bin/bouquet/whyred/thermal-engine
+    override
+    class main
+    user root
+    socket thermal-send-client stream 0666 system system
+    socket thermal-recv-client stream 0660 system system
+    socket thermal-recv-passive-client stream 0666 system system
+    socket thermal-send-rule stream 0660 system system
+    group root
+
+service keymaster-3-0 /vendor/bin/hw/android.hardware.keymaster@3.0-service.bouquet
+    class early_hal
+    user nobody
+    group drmrpc
+
+service gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service.bouquet
+    class hal
+    user system
+    group system
+
+on early-init
+    mount none /vendor/etc/bouquet/whyred/permissions/android.hardware.consumerir.xml /vendor/etc/permissions/android.hardware.consumerir.xml bind
+
+on boot
+    start vendor.ir-default

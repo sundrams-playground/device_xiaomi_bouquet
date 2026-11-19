@@ -3,13 +3,14 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-on early-boot
+on early-boot && property:ro.boot.bouquet_device=whyred
     # IR device (LIRC or SPI)
     chown system system /dev/lirc0
     chown system system /dev/spidev7.1
 
 service vendor.ir-default /vendor/bin/hw/android.hardware.ir-service.lineage.xiaomi_sdm660
     class hal
+    disabled
     user system
     group system
     shutdown critical

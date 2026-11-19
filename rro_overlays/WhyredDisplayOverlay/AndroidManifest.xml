@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.bouquet.whyred.display">
+    <application android:hasCode="false" />
+    <overlay
+        android:isStatic="true"
+        android:priority="751"
+        android:requiredSystemPropertyName="ro.boot.bouquet_device"
+        android:requiredSystemPropertyValue="whyred"
+        android:targetPackage="android" />
+</manifest>

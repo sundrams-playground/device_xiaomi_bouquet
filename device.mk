@@ -25,6 +25,7 @@ DEVICE_PATH := device/xiaomi/bouquet
 
 # FM
 BOARD_HAVE_QCOM_FM := true
+BOARD_HAVE_IR := true
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -171,15 +172,6 @@ PRODUCT_PACKAGES += \
 # Component overrides
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/component-overrides.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sysconfig/component-overrides.xml
-
-# Consumer IR
-ifeq ($(BOARD_HAVE_IR),true)
-PRODUCT_PACKAGES += \
-    android.hardware.ir-service.lineage.xiaomi_sdm660
-
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
-endif
 
 # Control groups and task profiles
 PRODUCT_COPY_FILES += \
@@ -573,9 +565,6 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
 # Inherit properties.mk
 $(call inherit-product, $(DEVICE_PATH)/properties.mk)
 
-# Consumerir
-#BOARD_HAVE_IR := true
-
 # Display calibration
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/display/qdcm_calib_data_boe_ft8719_fhdplus_video_mode_dsi_panel.xml:$(TARGET_COPY_OUT_VENDOR)/etc/qdcm_calib_data_boe_ft8719_fhdplus_video_mode_dsi_panel.xml \
@@ -600,7 +589,9 @@ PRODUCT_PACKAGES += \
 
 # Wifi
 PRODUCT_PACKAGES += \
-    TulipWifiOverlay
+    TulipWifiOverlay \
+    WhyredWifiOverlay \
+    WhyredDisplayOverlay
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/bouquet/bouquet-vendor.mk)

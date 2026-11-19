@@ -1,0 +1,4 @@
+# Vendor is already mounted when init selects Whyred's hardware files.
+# Executables are never bind-mounted (domain.te neverallow); their services
+# are overridden in devices/<variant>/init.<variant>.rc instead.
+allow init { vendor_file vendor_configs_file vendor_firmware_file }:file mounton;

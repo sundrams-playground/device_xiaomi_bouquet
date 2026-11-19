@@ -131,7 +131,9 @@ blob_fixups: blob_fixups_user_type = {
     # The camera HAL expects the legacy private_handle_t layout with size and
     # offset at 0x34/0x38; the gralloc4 handle moves them to 0x48/0x4c. Patch
     # the paired size/offset load used for logging and the size load.
-    'vendor/lib/hw/camera.sdm660.so': blob_fixup()
+    ('vendor/lib/hw/camera.sdm660.so',
+     'vendor/lib/bouquet/whyred/hw/camera.sdm660.so'): blob_fixup()
+        .add_needed('libcamera_sdm660_shim.so')
         .binary_regex_replace(b'\xc1\x68\xd0\xe9\x0d\x20\xcd\xe9\x03\x20', b'\xc1\x68\xd0\xe9\x12\x20\xcd\xe9\x03\x20')
         .binary_regex_replace(b'\xdb\xf8\x00\x10\x08\x9a\x49\x6b\xc6\xe9\x04\x21', b'\xdb\xf8\x00\x10\x08\x9a\x89\x6c\xc6\xe9\x04\x21')
         .replace_needed('android.frameworks.displayservice@1.0.so', 'lineage.frameworks.displayservice@1.0.so')
@@ -178,6 +180,11 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/hw/fingerprint.fpc.default.so',
         'vendor/lib64/libvendor.goodix.hardware.fingerprint@1.0.so',
         'vendor/lib64/libvendor.goodix.hardware.fingerprint@1.0-service.so',
+        'vendor/lib64/bouquet/whyred/vendor.qti.hardware.fingerprint@1.0.so',
+        'vendor/lib64/bouquet/whyred/hw/fingerprint.fpc.default.so',
+        'vendor/lib64/hw/fingerprint.goodix.default.so',
+        'vendor/lib64/bouquet/whyred/libvendor.goodix.hardware.fingerprint@1.0.so',
+        'vendor/lib64/bouquet/whyred/libvendor.goodix.hardware.fingerprint@1.0-service.so',
     ): blob_fixup()
         .remove_needed('libhidltransport.so')
         .remove_needed('libhwbinder.so')
@@ -191,6 +198,7 @@ module = ExtractUtilsModule(
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
 )
+module.add_proprietary_file('proprietary-files-whyred.txt')
 module.add_proprietary_file('proprietary-files-fm.txt').add_copy_files_guard('BOARD_HAVE_QCOM_FM', 'true')
 module.add_proprietary_file('proprietary-files-ir.txt').add_copy_files_guard('BOARD_HAVE_IR', 'true')
 

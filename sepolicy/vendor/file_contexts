@@ -42,3 +42,8 @@
 
 /dev/block/platform/soc/c0c4000.sdhci/by-name/vendor u:object_r:system_block_device:s0
 /dev/block/platform/soc/c0c4000.sdhci/by-name/cust   u:object_r:system_block_device:s0
+/vendor/bin/hw/android\.hardware\.keymaster@3\.0-service\.bouquet u:object_r:hal_keymaster_default_exec:s0
+/vendor/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.bouquet u:object_r:hal_gatekeeper_default_exec:s0
+/vendor/bin/bouquet/whyred/sensors\.qti u:object_r:sensors_exec:s0
+/vendor/bin/bouquet/whyred/thermal-engine u:object_r:thermal-engine_exec:s0
+/vendor/bin/bouquet/whyred/cnss-daemon u:object_r:wcnss_service_exec:s0
