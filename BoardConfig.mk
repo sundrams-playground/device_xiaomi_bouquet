@@ -134,7 +134,7 @@ BOARD_SUPER_PARTITION_VENDOR_DEVICE_SIZE := 2147483648
 BOARD_SUPER_PARTITION_CUST_DEVICE_SIZE := 872415232
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
 # Reserve partition space
-#include vendor/infinity/config/BoardConfigReservedSize.mk
+include $(DEVICE_PATH)/BoardConfigReservedSize.mk
 # Power
 TARGET_USES_INTERACTION_BOOST := true
 # Properties
