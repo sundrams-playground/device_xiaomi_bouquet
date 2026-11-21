@@ -245,7 +245,7 @@
       "PowerHint": "INTERACTION",
       "Node": "GPUMinClockMhz",
       "Duration": 1500,
-      "Value": "370"
+      "Value": "430"
     },
     {
       "PowerHint": "LAUNCH",
@@ -329,7 +329,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "370000000"
+      "Value": "430000000"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
