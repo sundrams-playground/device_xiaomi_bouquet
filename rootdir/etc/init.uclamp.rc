@@ -102,12 +102,12 @@ on property:sys.boot_completed=1
     write /dev/cpuctl/dex2oat/cpu.uclamp.latency_sensitive 0
 
     # foreground
-    write /dev/cpuctl/foreground/cpu.uclamp.max 70
+    write /dev/cpuctl/foreground/cpu.uclamp.max max
     write /dev/cpuctl/foreground/cpu.uclamp.min 0
     write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 0
 
     # foreground_window
-    write /dev/cpuctl/foreground_window/cpu.uclamp.max 70
+    write /dev/cpuctl/foreground_window/cpu.uclamp.max max
     write /dev/cpuctl/foreground_window/cpu.uclamp.min 0
     write /dev/cpuctl/foreground_window/cpu.uclamp.latency_sensitive 0
 
@@ -122,7 +122,7 @@ on property:sys.boot_completed=1
     write /dev/cpuctl/rt/cpu.uclamp.latency_sensitive 1
 
     # system
-    write /dev/cpuctl/system/cpu.uclamp.max 80
+    write /dev/cpuctl/system/cpu.uclamp.max max
     write /dev/cpuctl/system/cpu.uclamp.min 0
     write /dev/cpuctl/system/cpu.uclamp.latency_sensitive 0
 
