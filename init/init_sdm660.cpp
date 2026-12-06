@@ -148,6 +148,10 @@ void set_device_identity() {
 
 void vendor_load_properties()
 {
+    // libvintf selects the FPC extension manifest using the ODM SKU.
+    if (android::base::GetProperty("ro.boot.fpsensor", "").compare(0, 3, "fpc") == 0) {
+        property_override("ro.boot.product.hardware.sku", "fpc");
+    }
     set_device_identity();
     check_device();
 

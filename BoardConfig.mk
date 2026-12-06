@@ -194,6 +194,7 @@ BOARD_USES_METADATA_PARTITION := true
 
 # Manifest
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/configs/manifest.xml
+ODM_MANIFEST_SKUS += fpc
 
 # Recovery
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.qcom

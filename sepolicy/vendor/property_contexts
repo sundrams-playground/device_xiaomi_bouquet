@@ -32,6 +32,9 @@ ro.boot.fp.                             u:object_r:hal_fingerprint_prop:s0
 ro.boot.fpsensor                        u:object_r:hal_fingerprint_prop:s0
 sys.fp.                                 u:object_r:hal_fingerprint_prop:s0
 
+# Graphics
+ro.qcom.adreno.qgl.ShaderStorageImageExtendedFormats u:object_r:vendor_public_vendor_default_prop:s0 exact int
+
 # Media
 gpu.stats.debug.level                   u:object_r:vendor_default_prop:s0
 
@@ -50,6 +53,7 @@ persist.sys.thermal.                    u:object_r:thermal_engine_prop:s0
 sys.thermal.                            u:object_r:thermal_engine_prop:s0
 
 # Wlan
+vendor.wlan.bdf.path                    u:object_r:vendor_wlan_bdf_prop:s0 exact string
 persist.vendor.wigig.npt.enable         u:object_r:vendor_default_prop:s0
 
 # Fastbootd

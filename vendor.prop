@@ -158,10 +158,8 @@ debug.hwui.use_hint_manager=true
 debug.hwui.target_cpu_time_percent=30
 debug.hwui.renderer=skiagl
 
-# Fling Velocity
-ro.min.fling_velocity=160
-ro.max.fling_velocity=20000
-ro.vendor.qti.cgroup_follow.enable=true 
+# Input
+ro.vendor.qti.cgroup_follow.enable=true
 persist.vendor.qti.inputopts.enable=true 
 persist.vendor.qti.inputopts.movetouchslop=0.6 
 ro.qcom.adreno.qgl.ShaderStorageImageExtendedFormats=0
@@ -208,9 +206,6 @@ ro.telephony.default_network=22,22
 ro.vendor.use_data_netmgrd=true
 
 # RAM
-ro.config.fha_enable=true
-ro.sys.fw.bg_apps_limit=32
-ro.config.dha_cached_max=16
 ro.config.dha_empty_max=42
 ro.config.dha_empty_init=32
 ro.config.dha_lmk_scale=0.545

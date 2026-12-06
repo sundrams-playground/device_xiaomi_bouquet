@@ -229,6 +229,9 @@ PRODUCT_PACKAGES += \
     libcrypto_shim.vendor
 
 # Fingerprint
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/rootdir/etc/fingerprint-hal.rc:$(TARGET_COPY_OUT_ODM)/etc/init/fingerprint-hal.rc
+
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint@2.3-service.xiaomi \
     com.fingerprints.extension@1.0.vendor

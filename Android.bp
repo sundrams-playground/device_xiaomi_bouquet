@@ -1,2 +1,10 @@
 soong_namespace {
 }
+
+prebuilt_etc_xml {
+    name: "odm_manifest_fpc.xml",
+    src: "configs/manifest_fpc.xml",
+    filename: "manifest_fpc.xml",
+    sub_dir: "vintf",
+    device_specific: true,
+}
