@@ -1,0 +1,2 @@
+set_prop(wcnss_service, vendor_wlan_bdf_prop)
+get_prop(wcnss_service, vendor_cnss_board_prop)
