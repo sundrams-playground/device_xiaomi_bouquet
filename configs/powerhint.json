@@ -208,7 +208,7 @@
     {
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 0,
+      "Duration": 1000,
       "Value": "1113600"
     },
     {
@@ -226,7 +226,7 @@
     {
       "PowerHint": "INTERACTION",
       "Node": "UClampTopAppBoost",
-      "Duration": 1200,
+      "Duration": 1000,
       "Value": "65"
     },
     {
@@ -240,12 +240,6 @@
       "Node": "BigCoreCtlMinCpus",
       "Duration": 1000,
       "Value": "4"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "GPUMinClockMhz",
-      "Duration": 1500,
-      "Value": "430"
     },
     {
       "PowerHint": "LAUNCH",
