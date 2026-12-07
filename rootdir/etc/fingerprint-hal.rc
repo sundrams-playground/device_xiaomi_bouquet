@@ -1,0 +1,10 @@
+# The FPC module registers its extension interfaces inside the Xiaomi HAL.
+# ODM init files are parsed after the service definition on vendor.
+service vendor.fps_hal /vendor/bin/hw/android.hardware.biometrics.fingerprint@2.3-service.xiaomi
+    override
+    class late_start
+    user system
+    group system input uhid
+    interface com.fingerprints.extension@1.0::IFingerprintEngineering default
+    interface com.fingerprints.extension@1.0::IFingerprintNavigation default
+    interface com.fingerprints.extension@1.0::IFingerprintSensorTest default
