@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <library name="cloud-common.jar" file="/system/framework/cloud-common-runtime.jar" />
+    <library name="volley.jar" file="/system/framework/volley.jar" />
+    <library name="zxing.jar" file="/system/framework/zxing.jar" />
+</permissions>

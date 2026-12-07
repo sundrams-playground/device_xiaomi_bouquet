@@ -165,6 +165,8 @@ PRODUCT_PACKAGES += \
     libpiex.vendor \
     vendor.qti.hardware.camera.device@1.0:64
 
+include $(DEVICE_PATH)/miuicamera/miuicamera.mk
+
 # Shims
 PRODUCT_PACKAGES += \
     libmiwatermark_shim
