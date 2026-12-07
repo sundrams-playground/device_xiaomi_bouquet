@@ -405,6 +405,13 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/qcom-caf/common/libqti-perfd-client
 
+# Thermal HAL (QTI AIDL HAL, SDM660/636 table from legacy-um branch)
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.qti
+
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/thermal-legacy-um
+
 # Protobuf
 PRODUCT_PACKAGES += \
     libprotobuf-cpp-full-vendorcompat \
