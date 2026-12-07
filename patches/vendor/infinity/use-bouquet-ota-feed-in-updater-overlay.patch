@@ -1,0 +1,11 @@
+diff --git a/overlay/updater/res/values/strings.xml b/overlay/updater/res/values/strings.xml
+--- a/overlay/updater/res/values/strings.xml
++++ b/overlay/updater/res/values/strings.xml
+@@ -14,6 +14,6 @@
+   -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+ 
+-    <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/ProjectInfinity-X/official_devices/17/gapps/{device}.json</string>
++    <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/sundrams-playground/releases/main/infinity.json</string>
+ 
+ </resources>

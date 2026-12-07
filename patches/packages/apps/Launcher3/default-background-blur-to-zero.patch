@@ -1,0 +1,24 @@
+diff --git a/res/xml/launcher_misc_preferences.xml b/res/xml/launcher_misc_preferences.xml
+--- a/res/xml/launcher_misc_preferences.xml
++++ b/res/xml/launcher_misc_preferences.xml
+@@ -54,7 +54,7 @@
+         android:max="175"
+         settings:min="0"
+         settings:units="px"
+-        android:defaultValue="60" />
++        android:defaultValue="0" />
+ 
+     <com.android.launcher3.settings.preference.RestartPreference
+         android:key="pref_restart"
+diff --git a/src/com/android/launcher3/LauncherPrefs.kt b/src/com/android/launcher3/LauncherPrefs.kt
+--- a/src/com/android/launcher3/LauncherPrefs.kt
++++ b/src/com/android/launcher3/LauncherPrefs.kt
+@@ -303,7 +303,7 @@
+         @JvmField val APP_DRAWER_STYLE = backedUpItem("pref_app_drawer_style", "normal")
+         @JvmField val APP_DRAWER_STYLE_IOS_MIGRATED = nonRestorableItem("pref_app_drawer_style_ios_migrated", false)
+         @JvmField val AUTO_HIDE_DOTS = backedUpItem("pref_auto_hide_dots", true)
+-        @JvmField val BLUR_DEPTH = backedUpItem("pref_blur_depth", 60)
++        @JvmField val BLUR_DEPTH = backedUpItem("pref_blur_depth", 0)
+         @JvmField val DARK_STATUS_BAR = backedUpItem("pref_dark_status_bar", false)
+         @JvmField val GRAYSCALE_ICON_MAP_LAWN = backedUpItem("pref_grayscale_icon_map_lawn", true)
+         @JvmField val DOCK_MUSIC_SEARCH = backedUpItem("pref_dock_music_search", false)

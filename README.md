@@ -43,6 +43,21 @@ To add a device: add it to `devices/variants.inc`, create `devices/<device>/`
 (`device.mk`, `init.<device>.rc`), make the kernel build and detect it and
 list its blobs.
 
+## Infinity X source patches
+
+Apply the Bouquet patches from the Android source root after syncing
+Infinity X 17 and before building.
+
+```bash
+for project in frameworks/base packages/apps/InfinitySuite packages/apps/Launcher3 packages/apps/Updater vendor/infinity; do
+    git -C "$project" apply "$PWD/device/xiaomi/bouquet/patches/$project/"*.patch || break
+done
+```
+
+The updater feed uses an Infinity X JSON object with a `response` array.
+Each update entry contains `timestamp`, `filename`, `md5`, `size`,
+`download`, and `version`.
+
 ## Device specifications
 
 | Device                  | Xiaomi Redmi Note 6 Pro                                     |

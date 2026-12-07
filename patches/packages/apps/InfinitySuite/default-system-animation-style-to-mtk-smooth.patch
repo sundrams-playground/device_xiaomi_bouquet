@@ -1,0 +1,12 @@
+diff --git a/res/xml/infinity_suite_themes.xml b/res/xml/infinity_suite_themes.xml
+--- a/res/xml/infinity_suite_themes.xml
++++ b/res/xml/infinity_suite_themes.xml
+@@ -43,7 +43,7 @@
+             android:dialogTitle="@string/system_animation_style_title"
+             android:entries="@array/system_animation_styles_entries"
+             android:entryValues="@array/system_animation_styles_values"
+-            android:defaultValue="0"
++            android:defaultValue="4"
+             android:summary="%s" />
+ 
+     <!-- Wallpaper Settings -->

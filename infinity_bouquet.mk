@@ -21,6 +21,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_o_mr1.mk
 
 # Project Infinity X
 INFINITY_MAINTAINER := xyz-sundram
+# Use MTK Smooth transitions when no system animation style is saved.
+PERF_ANIM_OVERRIDE := true
 # No Quick Tap (Columbus) sensor
 TARGET_SUPPORTS_QUICK_TAP := false
 
