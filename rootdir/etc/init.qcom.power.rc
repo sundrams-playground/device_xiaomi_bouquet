@@ -35,9 +35,6 @@ on property:init.svc.recovery=running
 on property:sys.boot_completed=1
     trigger enable-low-power
 
-    # Re-enable low-power states after the boot-time boost.
-    write /sys/module/lpm_levels/parameters/sleep_disabled 0
-
     # Back to default VM settings
     write /proc/sys/vm/dirty_expire_centisecs 3000
     write /proc/sys/vm/dirty_background_ratio 10
@@ -77,9 +74,6 @@ on init
     write /sys/block/mmcblk0/queue/scheduler mq-deadline
     write /sys/block/mmcblk0/queue/nr_requests 64
     write /sys/block/mmcblk0/queue/read_ahead_kb 512
-
-    # Disable powersaving
-    write /sys/module/lpm_levels/parameters/sleep_disabled 1
 
     # bring back all cores
     write /sys/devices/system/cpu/cpu0/online 1

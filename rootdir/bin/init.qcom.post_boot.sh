@@ -2865,8 +2865,10 @@ case "$target" in
             # Set Memory parameters
             configure_memory_parameters
 
-            # enable LPM
-            echo 0 > /sys/module/lpm_levels/parameters/sleep_disabled
+            # Older kernels expose a userspace LPM switch.
+            if [ -w /sys/module/lpm_levels/parameters/sleep_disabled ]; then
+                echo 0 > /sys/module/lpm_levels/parameters/sleep_disabled
+            fi
 
             # Start cdsprpcd only for sdm660 and disable for sdm630 and sdm636
             case "$soc_id" in

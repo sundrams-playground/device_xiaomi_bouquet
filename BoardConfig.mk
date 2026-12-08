@@ -58,7 +58,6 @@ BOARD_KERNEL_CMDLINE := \
     androidboot.super_partition=system \
     ehci-hcd.park=3 \
     loop.max_part=7 \
-    lpm_levels.sleep_disabled=1 \
     msm_rtb.filter=0x37 \
     printk.devkmsg=on \
     sched_enable_hmp=1 \
