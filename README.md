@@ -45,13 +45,16 @@ list its blobs.
 
 ## Infinity X source patches
 
-Apply the Bouquet patches from the Android source root after syncing
-Infinity X 17 and before building.
+After syncing Infinity X 17, run `source build/envsetup.sh` from the Android
+source root. Bouquet's `vendorsetup.sh` applies the bundled source patches to
+their respective projects and skips patches that are already applied.
+
+If your checkout uses a vendor setup allowlist, add
+`device/xiaomi/bouquet/vendorsetup.sh` to the existing list or run the script
+directly from the Android source root:
 
 ```bash
-for project in frameworks/base packages/apps/InfinitySuite packages/apps/Launcher3 packages/apps/Updater vendor/infinity; do
-    git -C "$project" apply "$PWD/device/xiaomi/bouquet/patches/$project/"*.patch || break
-done
+bash device/xiaomi/bouquet/vendorsetup.sh
 ```
 
 The updater feed uses an Infinity X JSON object with a `response` array.
