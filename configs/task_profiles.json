@@ -26,13 +26,6 @@
             "Controller": "cpu",
             "Path": "background"
           }
-        },
-        {
-          "Name": "SetAttribute",
-          "Params": {
-            "Name": "UClampMax",
-            "Value": "40"
-          }
         }
       ]
     },
@@ -69,13 +62,6 @@
             "Controller": "cpu",
             "Path": "foreground"
           }
-        },
-        {
-          "Name": "SetAttribute",
-          "Params": {
-            "Name": "UClampMin",
-            "Value": "0"
-          }
         }
       ]
     },
@@ -99,20 +85,6 @@
           "Params": {
             "Controller": "cpu",
             "Path": "top-app"
-          }
-        },
-        {
-          "Name": "SetAttribute",
-          "Params": {
-            "Name": "UClampMin",
-            "Value": "5"
-          }
-        },
-        {
-          "Name": "SetAttribute",
-          "Params": {
-            "Name": "UClampLatencySensitive",
-            "Value": "1"
           }
         }
       ]
@@ -138,20 +110,6 @@
             "Controller": "cpu",
             "Path": "camera-daemon"
           }
-        },
-        {
-          "Name": "SetAttribute",
-          "Params": {
-            "Name": "UClampMin",
-            "Value": "20"
-          }
-        },
-        {
-          "Name": "SetAttribute",
-          "Params": {
-            "Name": "UClampLatencySensitive",
-            "Value": "1"
-          }
         }
       ]
     },
@@ -163,20 +121,6 @@
           "Params": {
             "Controller": "cpu",
             "Path": "nnapi-hal"
-          }
-        },
-        {
-          "Name": "SetAttribute",
-          "Params": {
-            "Name": "UClampMin",
-            "Value": "20"
-          }
-        },
-        {
-          "Name": "SetAttribute",
-          "Params": {
-            "Name": "UClampLatencySensitive",
-            "Value": "1"
           }
         }
       ]
