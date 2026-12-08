@@ -37,9 +37,3 @@ service gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service.bo
     class hal
     user system
     group system
-
-on early-init
-    mount none /vendor/etc/bouquet/whyred/permissions/android.hardware.consumerir.xml /vendor/etc/permissions/android.hardware.consumerir.xml bind
-
-on boot
-    start vendor.ir-default

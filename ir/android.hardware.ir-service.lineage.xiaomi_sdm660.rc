@@ -4,9 +4,12 @@
 #
 
 on early-boot && property:ro.boot.bouquet_device=whyred
-    # IR device (LIRC or SPI)
     chown system system /dev/lirc0
+
+on boot
+    chmod 0660 /dev/spidev7.1
     chown system system /dev/spidev7.1
+    start vendor.ir-default
 
 service vendor.ir-default /vendor/bin/hw/android.hardware.ir-service.lineage.xiaomi_sdm660
     class hal
