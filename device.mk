@@ -87,8 +87,19 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 # Speed up apps
 PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Contacts \
+    Dialer \
+    DocumentsUI \
+    IntentResolver \
+    LatinIME \
+    Launcher3QuickStep \
+    messaging \
+    PackageInstaller \
     Settings \
-    SystemUI
+    SettingsIntelligence \
+    SystemUI \
+    TeleService \
+    ThemePicker
 
 # Unlimited GPhotos
 PRODUCT_COPY_FILES += \
