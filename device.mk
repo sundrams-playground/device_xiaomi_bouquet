@@ -31,10 +31,6 @@ BOARD_HAVE_IR := true
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/system_ext-privapp-permissions-qti.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-qti.xml
 
-# libion
-$(call soong_config_set_bool,libion,legacy_impl,true)
-
-
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml \
     frameworks/native/data/etc/android.hardware.audio.pro.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.pro.xml \
@@ -177,6 +173,11 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.camera.device@1.0:64
 
 include $(DEVICE_PATH)/miuicamera/miuicamera.mk
+
+
+# Configstore
+PRODUCT_PACKAGES += \
+    disable_configstore
 
 # Shims
 PRODUCT_PACKAGES += \

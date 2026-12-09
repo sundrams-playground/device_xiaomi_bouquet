@@ -27,8 +27,6 @@ DEVICE_PATH := device/xiaomi/bouquet
 BUILD_BROKEN_DUP_RULES := true
 # Bootloader
 TARGET_KERNEL_CLANG_VERSION := r596125
-
-include device/lineage/sepolicy/libion/sepolicy.mk
 TARGET_BOOTLOADER_BOARD_NAME := sdm660
 TARGET_NO_BOOTLOADER := true
 # Platform
