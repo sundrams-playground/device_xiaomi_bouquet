@@ -218,9 +218,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.memtrack-service
 
 PRODUCT_PACKAGES += \
-    lineage.frameworks.displayservice@1.0_32 \
-    lineage.frameworks.displayservice@1.0.vendor \
-    lineage.frameworks.displayservice@1.0 \
     libdisplayconfig \
     libgralloc.qti \
     libqdMetaData \
