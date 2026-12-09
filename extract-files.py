@@ -122,10 +122,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcamera_sdm660_shim.so')
         .binary_regex_replace(b'\xc1\x68\xd0\xe9\x0d\x20\xcd\xe9\x03\x20', b'\xc1\x68\xd0\xe9\x12\x20\xcd\xe9\x03\x20')
         .binary_regex_replace(b'\xdb\xf8\x00\x10\x08\x9a\x49\x6b\xc6\xe9\x04\x21', b'\xdb\xf8\x00\x10\x08\x9a\x89\x6c\xc6\xe9\x04\x21'),
-    # Pinned to the pix106 copy, which already links lineage compat's
-    # libwfdservice_shim; use the tulip build of it (links libaudiobase).
     'system_ext/lib64/libqxrsplitauxservice.qti.so': blob_fixup()
-        .replace_needed('libwfdservice_shim.so', 'libwfdservice_shim_tulip.so'),
+        .add_needed('libwfdservice_shim.so'),
     ('system_ext/lib64/lib-imscamera.so', 'system_ext/lib64/lib-imsvideocodec.so'): blob_fixup()
         .add_needed('libgui_shim.so'),
     'vendor/bin/mm-pp-dpps': blob_fixup()
