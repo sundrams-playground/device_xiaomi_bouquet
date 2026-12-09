@@ -124,7 +124,11 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'\xdb\xf8\x00\x10\x08\x9a\x49\x6b\xc6\xe9\x04\x21', b'\xdb\xf8\x00\x10\x08\x9a\x89\x6c\xc6\xe9\x04\x21'),
     'system_ext/lib64/libqxrsplitauxservice.qti.so': blob_fixup()
         .add_needed('libwfdservice_shim.so')
-        .remove_needed('libaudiobase.so'),
+        .remove_needed('libaudiobase.so')
+        .binary_regex_replace(
+            rb'android\.media\.audio\.common\.types-V5-cpp\.so',
+            b'android.media.audio.common.types-V4-cpp.so',
+        ),
     ('system_ext/lib64/lib-imscamera.so', 'system_ext/lib64/lib-imsvideocodec.so'): blob_fixup()
         .add_needed('libgui_shim.so'),
     'vendor/bin/mm-pp-dpps': blob_fixup()
